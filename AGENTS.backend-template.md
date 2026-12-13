@@ -96,6 +96,18 @@ compose.yaml
 
 Use descriptive names such as `archiveProject` and `workspaceId`. Prefer straightforward control flow and explicit error paths. Extract helpers only when they clarify a responsibility or remove meaningful duplication. Use `unknown` with narrowing, `import type` for type-only dependencies, two-space indentation, and LF line endings. Write comments for the reason behind a decision or a constraint the code has to honor.
 
+## VS Code setup
+
+- Add the applicable extension IDs below to `.vscode/extensions.json` under `recommendations`, preserving existing entries. This lets developers discover the same tools when they open the workspace. [VS Code workspace recommendations](https://code.visualstudio.com/docs/configure/extensions/extension-marketplace#_workspace-recommended-extensions)
+- During setup in VS Code, run `code --list-extensions` in the development environment and profile used for the project. Compare the IDs case-insensitively and run `code --install-extension <publisher.extension>` for each applicable ID that is missing. If the CLI is unavailable, keep the workspace recommendations so developers can review them in the Extensions view. [VS Code CLI](https://code.visualstudio.com/docs/configure/command-line#_working-with-extensions)
+
+| Extension ID | When to install |
+| --- | --- |
+| `dbaeumer.vscode-eslint` | Inline diagnostics and fixes from the project’s ESLint configuration |
+| `vitest.explorer` | Running and debugging Vitest unit tests from VS Code |
+| `ms-azuretools.vscode-containers` | Working with the Dockerfile, Compose stack, images, and containers |
+| `ms-ossdata.vscode-pgsql` | Inspecting local PostgreSQL schemas or running queries from VS Code |
+
 ## Delivery checks
 
 - Provide `pnpm dev`, `pnpm build`, `pnpm start`, `pnpm lint`, `pnpm lint:fix`, `pnpm typecheck`, `pnpm test:unit`, `pnpm db:generate`, and `pnpm db:migrate`. Document Compose startup, migrations, required environment variables, and any HTTP or socket contracts clients need.

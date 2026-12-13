@@ -111,6 +111,18 @@ Use names that describe what values hold and what actions do, such as `selectedP
 - For an accordion or panel that must animate its layout, use the UI primitive’s content-size support or a focused Vue transition wrapper. When dimensions must be measured, contain the measurement and cleanup in that wrapper. Handle cancellation and rapid toggles, clear temporary inline styles, and release animation frames, listeners, or timers when the effect ends or the component unmounts.
 - Respect `prefers-reduced-motion` with `motion-safe:`, `motion-reduce:`, or a CSS media query. Skip nonessential movement, viewport reveals, and smooth scrolling under reduced motion. Show the final state immediately, including when a JavaScript transition is skipped. Keep content, focus, and interactions functional without waiting for an animation. [Tailwind reduced-motion variants](https://tailwindcss.com/docs/animation#supporting-reduced-motion)
 
+## VS Code setup
+
+- Add the applicable extension IDs below to `.vscode/extensions.json` under `recommendations`, preserving existing entries. This lets developers discover the same tools when they open the workspace. [VS Code workspace recommendations](https://code.visualstudio.com/docs/configure/extensions/extension-marketplace#_workspace-recommended-extensions)
+- During setup in VS Code, run `code --list-extensions` in the development environment and profile used for the project. Compare the IDs case-insensitively and run `code --install-extension <publisher.extension>` for each applicable ID that is missing. If the CLI is unavailable, keep the workspace recommendations so developers can review them in the Extensions view. [VS Code CLI](https://code.visualstudio.com/docs/configure/command-line#_working-with-extensions)
+
+| Extension ID | When to install |
+| --- | --- |
+| `Vue.volar` | Vue Single-File Component language support, type diagnostics, and navigation |
+| `dbaeumer.vscode-eslint` | Inline diagnostics and fixes from the project’s ESLint configuration |
+| `bradlc.vscode-tailwindcss` | Tailwind class completion and diagnostics when Tailwind is configured |
+| `vitest.explorer` | Running and debugging Vitest unit tests from VS Code |
+
 ## Delivery checks
 
 - Start with one complete feature path and add abstractions when they solve a concrete need. Keep configuration, startup commands, and required environment variables discoverable in the README. Use an `.env.example` with public example values or placeholders when configuration is required.
