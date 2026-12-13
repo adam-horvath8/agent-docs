@@ -5,7 +5,7 @@ Build a modular Node.js backend with Express, PostgreSQL, Drizzle, JWT authentic
 ## Stack and defaults
 
 - Use a supported Node.js LTS release, strict TypeScript, and native ES modules. Pin the Node and pnpm versions and use them consistently in development, CI, and Docker. Use `pnpm`, commit `pnpm-lock.yaml`, and install with the frozen lockfile in CI and container builds.
-- Use Express 5 for HTTP, `drizzle-orm` with `pg` for PostgreSQL, and `drizzle-kit` for migrations. Use `jsonwebtoken` for access tokens and `socket.io` for features that need a live connection. Use Zod for untrusted inputs and startup config, ESLint for linting, and Vitest for unit tests.
+- Use Express 5 for HTTP, `drizzle-orm` with `pg` for PostgreSQL, and `drizzle-kit` for migrations. Use `jsonwebtoken` for access tokens and `socket.io` for features that need a live connection. Use Zod for server-side form validation, other untrusted inputs, and startup config. Use ESLint for linting and Vitest for unit tests.
 - Run the API and PostgreSQL in Docker Compose for local development. Start with one deployable application and one database. Add a worker, queue, cache, or additional service when a feature or deployment requirement calls for it.
 
 ## Feature modules
@@ -53,6 +53,8 @@ compose.yaml
 ## HTTP API and errors
 
 - Validate request bodies, params, and query strings at the boundary. Define typed response contracts. Set reasonable body and pagination limits, and return predictable status codes and resource shapes.
+- Define Zod schemas for form submissions in the owning module’s `*.validation.ts`. Parse submissions on the server even when the frontend has its own validation. Pass the parsed data to the service. Keep checks that depend on permissions or database state in the service or database.
+- Return `422` for a well-formed submission that fails field validation. Map Zod issues to a documented Problem Details extension, such as `errors: [{ path: ["email"], code: "invalid_format", message: "Enter a valid email address." }]`. Preserve nested and array paths so the frontend can attach each message to its field. Use `400` for malformed request bodies.
 - Send errors through one Express error middleware registered after the routes and the unmatched-route handler. Let Express 5 forward rejected route and middleware promises. Convert expected domain failures into HTTP responses and log unexpected failures once with a request ID. [Express error handling](https://expressjs.com/en/guide/error-handling/)
 - Use RFC 9457 Problem Details (`application/problem+json`) with a stable problem `type`, a safe `title`, and an HTTP status that matches the response. Document any extensions for field errors. Use `401` for missing or invalid credentials, `403` for insufficient permissions, and `409` for resource conflicts. Return a generic response for unexpected `500` errors and keep internal details in server logs. [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457.html)
 - Use structured logs with a request ID and useful operation context. Redact credentials, tokens, cookies, database URLs, and sensitive payloads. Validate config during startup and document required variables using placeholders in `.env.example`.
